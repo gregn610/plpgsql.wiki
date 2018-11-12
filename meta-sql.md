@@ -125,7 +125,7 @@ In this solution, the meta SQL and the target SQL template have been broken out 
 
 But look at how meta data is passed into the template. In this example, the variable “_dbd_” is used to pass a list of named records provided by psycopg2’s _NamedTupleCursor_. This has the nice benefit that the column names from the SQL query are usable inside the template and keeps the template fairly comprehensible. The downside is that we’ve bound the template to an arbitrary data structure of a list of tuples, “_dbd_”. Consider how that data structure would need to change when new requirements come along. For example, what if the template needs to know which column(s) are the primary key and which are foreign keys. Or what if two tables are needed in the template to write out a JOIN clause. Very quickly, the data structures grow and become convoluted, effectively creating an undocumented API used in the templates and you're spending a lot of effort keeping track.
 
-But there is an API readily available in the form of [SQAlchemy](https://www.sqlalchemy.org/features.html ). SQLAlchemy comes in two parts, the core and the ORM. It’s the core that provides a structured, documented and battle tested core and that provides just about everything needed to replace the meta-SQL with database reflection.
+But there is an API readily available in the form of [SQLAlchemy](https://www.sqlalchemy.org/features.html ). SQLAlchemy comes in two parts, the core and the ORM. It’s the core that provides a structured, documented and battle tested core and that provides just about everything needed to replace the meta-SQL with database reflection.
 
 ## Solution 3 
 ### Python:
